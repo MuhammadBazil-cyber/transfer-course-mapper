@@ -1,0 +1,14 @@
+# Secrets: never commit these
+.env
+.streamlit/secrets.toml
+
+# Your local Python install
+.venv/
+
+# Files Python and pytest create on their own
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Mac system file
+.DS_Store
