@@ -5,6 +5,7 @@ A Streamlit app that helps Harper College students see:
 - which of their courses count toward a target school and major,
 - which requirements are still missing,
 - what to take next semester.
+- First target: UIUC, Mathematics and Computer Science.
 
 ## Stack
 - Python 3
