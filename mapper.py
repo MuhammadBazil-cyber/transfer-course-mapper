@@ -30,3 +30,16 @@ def load_equivalencies(path):
         raise ValueError(f"missing column(s): {', '.join(missing)}")
 
     return table
+
+
+def match_courses(df, taken, target_school):
+    """Split the courses a student took into ones that count at target_school and ones that don't.
+
+    Returns two things: a DataFrame of the matching rows, and a list of the
+    courses in taken that have no match, in the order they were given.
+    """
+    at_school = df[df["target_school"] == target_school]
+    counted = at_school[at_school["harper_course"].isin(taken)]
+    matched = set(counted["harper_course"])
+    not_counted = [course for course in taken if course not in matched]
+    return counted, not_counted

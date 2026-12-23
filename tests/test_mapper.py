@@ -1,4 +1,4 @@
-from mapper import REQUIRED_COLUMNS, load_equivalencies
+from mapper import REQUIRED_COLUMNS, load_equivalencies, match_courses
 import pytest
 
 # Practice data only: these codes and links are fake on purpose.
@@ -29,3 +29,10 @@ def test_missing_column_is_caught(tmp_path):
     csv_file.write_text(BAD_CSV)
     with pytest.raises(ValueError, match="source_url"):
         load_equivalencies(csv_file)
+
+def test_match_courses_splits_counted_and_not():
+    df = load_equivalencies("data/equivalencies.csv")
+    taken = ["MTH 200", "CSC 121", "ART 101"]
+    counted, not_counted = match_courses(df, taken, "UIUC")
+    assert set(counted["harper_course"]) == {"MTH 200", "CSC 121"}
+    assert not_counted == ["ART 101"]
