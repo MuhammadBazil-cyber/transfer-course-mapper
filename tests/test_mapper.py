@@ -1,4 +1,4 @@
-from mapper import REQUIRED_COLUMNS, load_equivalencies, match_courses
+from mapper import REQUIRED_COLUMNS, load_requirements, load_equivalencies, match_courses, missing_requirements
 import pytest
 
 # Practice data only: these codes and links are fake on purpose.
@@ -18,7 +18,6 @@ def test_good_file_loads(tmp_path):
     assert len(table) == 2
     assert list(table.columns) == REQUIRED_COLUMNS
 
-
 BAD_CSV = (
     "harper_course,harper_title,target_school,target_course,credits,checked_on\n"
     "TEST 101,Practice Course A,TEST U,PRAC 100,,2026-01-01\n"
@@ -36,3 +35,12 @@ def test_match_courses_splits_counted_and_not():
     counted, not_counted = match_courses(df, taken, "UIUC")
     assert set(counted["harper_course"]) == {"MTH 200", "CSC 121"}
     assert not_counted == ["ART 101"]
+
+def test_missing_under_50_credits():
+    reqs = load_requirements("data/uiuc_requirements.csv")
+    assert missing_requirements({"CS 124", "MATH 220"}, reqs, 40) == ["MATH 231"]
+
+
+def test_missing_50_plus_credits():
+    reqs = load_requirements("data/uiuc_requirements.csv")
+    assert missing_requirements({"CS 124", "MATH 220"}, reqs, 61) == ["MATH 231", "MATH 241", "CS 173", "CS 225"]

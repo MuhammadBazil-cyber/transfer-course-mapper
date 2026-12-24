@@ -2,7 +2,6 @@
 
 All the thinking lives here. app.py only draws the page.
 """
-
 import pandas as pd
 
 # The seven columns every equivalencies CSV must have.
@@ -16,6 +15,7 @@ REQUIRED_COLUMNS = [
     "checked_on",
 ]
 
+REQUIREMENT_COLUMNS = ["target_school", "requirement", "target_course", "when_needed"]
 
 def load_equivalencies(path):
     """Read an equivalencies CSV and return it as a pandas DataFrame.
@@ -31,6 +31,14 @@ def load_equivalencies(path):
 
     return table
 
+def load_requirements(path):
+    table = pd.read_csv(path)
+    # Collect every required column that is not in the file's header.
+    missing = [column for column in REQUIREMENT_COLUMNS if column not in table.columns]
+    if missing:
+        raise ValueError(f"missing column(s): {', '.join(missing)}")
+    
+    return table
 
 def match_courses(df, taken, target_school):
     """Split the courses a student took into ones that count at target_school and ones that don't.
@@ -43,3 +51,8 @@ def match_courses(df, taken, target_school):
     matched = set(counted["harper_course"])
     not_counted = [course for course in taken if course not in matched]
     return counted, not_counted
+
+def missing_requirements(earned, requirements, credits):
+    if credits < 50:
+        requirements = requirements[requirements["when_needed"] == "all"]
+    return [course for course in requirements["target_course"] if course not in earned]

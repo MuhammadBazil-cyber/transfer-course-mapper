@@ -1,0 +1,7 @@
+target_school,requirement,target_course,when_needed
+UIUC,Intro CS,CS 124,all
+UIUC,Calc 1,MATH 220,all
+UIUC,Calc 2,MATH 231,all
+UIUC,Calc 3,MATH 241,50plus
+UIUC,Discrete math,CS 173,50plus
+UIUC,Data structures,CS 225,50plus
