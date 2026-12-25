@@ -56,3 +56,9 @@ def missing_requirements(earned, requirements, credits):
     if credits < 50:
         requirements = requirements[requirements["when_needed"] == "all"]
     return [course for course in requirements["target_course"] if course not in earned]
+
+def plan_next_semester(df, taken, target_school, requirements, credits):
+    counted, not_counted = match_courses(df, taken, target_school)
+    earned = set(counted["target_course"])
+    missing = missing_requirements(earned, requirements, credits)
+    return missing, not_counted
