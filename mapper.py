@@ -3,6 +3,7 @@
 All the thinking lives here. app.py only draws the page.
 """
 import pandas as pd
+import re
 
 # The seven columns every equivalencies CSV must have.
 REQUIRED_COLUMNS = [
@@ -40,12 +41,20 @@ def load_requirements(path):
     
     return table
 
+def normalize_code(code):
+    code = code.strip().upper()
+    match = re.match(r"^([A-Z]+)\s*(\d+[A-Z]?)$", code)
+    if match:
+        return f"{match.group(1)} {match.group(2)}"
+    return code
+
 def match_courses(df, taken, target_school):
     """Split the courses a student took into ones that count at target_school and ones that don't.
 
     Returns two things: a DataFrame of the matching rows, and a list of the
     courses in taken that have no match, in the order they were given.
     """
+    taken = list(dict.fromkeys(normalize_code(c) for c in taken))
     at_school = df[df["target_school"] == target_school]
     counted = at_school[at_school["harper_course"].isin(taken)]
     matched = set(counted["harper_course"])

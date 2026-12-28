@@ -1,4 +1,5 @@
-from mapper import REQUIRED_COLUMNS, load_requirements, load_equivalencies, match_courses, missing_requirements, plan_next_semester
+from mapper import REQUIRED_COLUMNS, load_requirements, load_equivalencies, match_courses, missing_requirements, plan_next_semester, normalize_code
+
 import pytest
 
 # Practice data only: these codes and links are fake on purpose.
@@ -40,15 +41,12 @@ def test_missing_under_50_credits():
     reqs = load_requirements("data/uiuc_requirements.csv")
     assert missing_requirements({"CS 124", "MATH 220"}, reqs, 40) == ["MATH 231"]
 
-
 def test_missing_50_plus_credits():
     reqs = load_requirements("data/uiuc_requirements.csv")
     assert missing_requirements({"CS 124", "MATH 220"}, reqs, 61) == ["MATH 231", "MATH 241", "CS 173", "CS 225"]
 
-
 # MTH 200 counts as MATH 220 and CSC 121 as CS 124. ART 101 has no UIUC match.
 TAKEN = ["MTH 200", "CSC 121", "ART 101"]
-
 
 def test_plan_next_semester_under_50_credits():
     df = load_equivalencies("data/equivalencies.csv")
@@ -57,10 +55,14 @@ def test_plan_next_semester_under_50_credits():
     assert missing == ["MATH 231"]
     assert not_counted == ["ART 101"]
 
-
 def test_plan_next_semester_50_plus_credits():
     df = load_equivalencies("data/equivalencies.csv")
     reqs = load_requirements("data/uiuc_requirements.csv")
     missing, not_counted = plan_next_semester(df, TAKEN, "UIUC", reqs, 61)
     assert missing == ["MATH 231", "MATH 241", "CS 173", "CS 225"]
     assert not_counted == ["ART 101"]
+
+def test_normalize_code():
+    assert normalize_code("mth 200") == "MTH 200"
+    assert normalize_code("MTH200") == "MTH 200"
+    assert normalize_code("  csc  121 ") == "CSC 121"
