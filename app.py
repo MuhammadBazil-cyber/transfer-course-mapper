@@ -1,5 +1,7 @@
 import streamlit as st
+
 from mapper import load_equivalencies, load_requirements, plan_next_semester
+
 
 @st.cache_data
 def load_courses():

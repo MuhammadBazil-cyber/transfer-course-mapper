@@ -1,6 +1,14 @@
-from mapper import REQUIRED_COLUMNS, load_requirements, load_equivalencies, match_courses, missing_requirements, plan_next_semester, normalize_code
-
 import pytest
+
+from mapper import (
+    REQUIRED_COLUMNS,
+    load_equivalencies,
+    load_requirements,
+    match_courses,
+    missing_requirements,
+    normalize_code,
+    plan_next_semester,
+)
 
 # Practice data only: these codes and links are fake on purpose.
 GOOD_CSV = (
@@ -43,7 +51,8 @@ def test_missing_under_50_credits():
 
 def test_missing_50_plus_credits():
     reqs = load_requirements("data/uiuc_requirements.csv")
-    assert missing_requirements({"CS 124", "MATH 220"}, reqs, 61) == ["MATH 231", "MATH 241", "CS 173", "CS 225"]
+    assert missing_requirements({"CS 124", "MATH 220"}, reqs, 
+    61) == ["MATH 231", "MATH 241", "CS 173", "CS 225"]
 
 # MTH 200 counts as MATH 220 and CSC 121 as CS 124. ART 101 has no UIUC match.
 TAKEN = ["MTH 200", "CSC 121", "ART 101"]
